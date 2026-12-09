@@ -12,4 +12,5 @@ Route::get('/',[PaketController::class, 'index']);
 Route::get('/index',[PaketController::class, 'index']);
 Route::get('/tambah',[PaketController::class, 'tambah']);
 Route::post('/index',[PaketController::class, 'index']);
-Route::post('/tambah',[PaketController::class, 'tambah'])->name('/paket/hapus/{id}'); 
+Route::post('/tambah',[PaketController::class, 'hapus'])->name('/paket/hapus/{id}'); 
+Route::post('/tambah',[PaketController::class, 'simpan'])->name('/paket/simpan/{id}'); 

@@ -152,7 +152,7 @@
 </head>
 <body>
 
-    @csrf
+    
     <div class="container">
         <div class="header-section">
             <div class="header-title">
@@ -165,7 +165,12 @@
 
         <!-- Tampilkan alert ini hanya jika ada session('success') -->
         <div class="alert-success">
-            Pesan notifikasi sukses ditampilkan di sini.
+            @if (session('success'))
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    {{ session('success') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            @endif
         </div>
 
         <div class="summary-cards">
@@ -194,22 +199,35 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <!-- Ganti baris contoh di bawah ini dengan @foreach dari database -->
-                    <tr>
-                        <td>1</td>
-                        <td><strong>KLT-001</strong></td>
-                        <td>Andi Pratama</td>
-                        <td>Bandung</td>
-                        <td>3 Kg</td>
-                        <td>2026-12-07</td>
-                        <td><span class="badge badge-diproses">Diproses</span></td>
-                        <td>
-                            <form action="/paket/hapus/1" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus data paket ini?')">
-                                <!-- Jangan lupa tambahkan @csrf -->
-                                <button type="submit" class="btn-delete">Hapus</button>
-                            </form>
-                        </td>
-                    </tr>
+                    <!-- Ganti baris contoh di bawah ini dengan foreach dari database -->
+                   @if ($pakets->isEmpty())
+                        <tr>
+                            <td colspan="8" style="text-align: center">Belum ada data paket</td>
+                        </tr>
+                    @else
+                        @foreach ($pakets as $a)
+                            <tr>
+                                <td>{{ $loop->iteration }}</td>
+                                <td><strong>{{ $a->kode_paket }}</strong></td>
+                                <td>{{ $a->nama_pengirim }}</td>
+                                <td>{{ $a->tujuan }}</td>
+                                <td>{{ $a->berat }} Kg</td>
+                                <td>{{ $a->tanggal }}</td>
+                                <td>
+                                    <span class="badge badge-{{ strtolower($a->status) }}">
+                                        {{ ucfirst($a->status) }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <form action="{{ url('/paket/hapus/' . $a->id_paket) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus data paket ini?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn delete">Hapus</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        @endforeach
+                    @endif
                 </tbody>
             </table>
         </div>

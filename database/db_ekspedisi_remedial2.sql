@@ -16,6 +16,7 @@ CREATE TABLE `tb_paket` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- Data Dummy Awal
+
 INSERT INTO `tb_paket` (`kode_resi`, `nama_pengirim`, `tujuan_kota`, `berat_kg`, `tanggal_kirim`, `status`) VALUES
 ('KLT-001', 'Andi Pratama', 'Bandung', 3, '2026-12-07', 'Diproses'),
 ('KLT-002', 'Siti Nurhaliza', 'Surabaya', 5, '2026-12-07', 'Diproses'),

@@ -115,10 +115,19 @@
 
         <!-- Tampilkan blok ini hanya jika $errors->any() -->
         <div class="alert-error">
-            Pesan error validasi ditampilkan di sini.
+            @if ($errors->any())
+                <div class="alert-error">
+                    <ul>
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
         </div>
 
         <!-- Arahkan action ke route /paket/simpan dan jangan lupa @csrf -->
+        @csrf
         <form action="/paket/simpan" method="POST">
             <div class="form-group">
                 <label>Kode Resi</label>
